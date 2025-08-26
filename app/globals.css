@@ -2,26 +2,131 @@
 @tailwind components;
 @tailwind utilities;
 
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Updated to high-contrast medical color palette with cyan primary and bright green accent */
+  --background: #ffffff; /* Pure white for maximum readability */
+  --foreground: #4b5563; /* Dark gray for excellent text contrast */
+  --card: #f9fafb; /* Light gray for card backgrounds */
+  --card-foreground: #4b5563; /* Dark gray text on cards */
+  --popover: #ffffff; /* White popover backgrounds */
+  --popover-foreground: #4b5563; /* Dark gray popover text */
+  --primary: #0891b2; /* Cyan-600 for trust and professionalism */
+  --primary-foreground: #ffffff; /* White text on primary buttons */
+  --secondary: #f9fafb; /* Light gray secondary backgrounds */
+  --secondary-foreground: #4b5563; /* Dark gray secondary text */
+  --muted: #f9fafb; /* Light gray for muted elements */
+  --muted-foreground: #6b7280; /* Medium gray for muted text */
+  --accent: #84cc16; /* Bright green for call-to-action highlights */
+  --accent-foreground: #ffffff; /* White text on accent elements */
+  --destructive: #be123c; /* Rose-700 for error states */
+  --destructive-foreground: #ffffff; /* White text on error elements */
+  --border: #d1d5db; /* Gray-300 for subtle borders */
+  --input: #ffffff; /* White input backgrounds */
+  --ring: rgba(8, 145, 178, 0.5); /* Cyan focus ring with transparency */
+  --chart-1: #0891b2; /* Primary cyan for charts */
+  --chart-2: #84cc16; /* Accent green for charts */
+  --chart-3: #be123c; /* Error red for charts */
+  --chart-4: #f59e0b; /* Amber for chart variety */
+  --chart-5: #8b5cf6; /* Purple for chart variety */
+  --radius: 0.5rem; /* Consistent border radius */
+  --sidebar: #f9fafb; /* Light gray sidebar background */
+  --sidebar-foreground: #4b5563; /* Dark gray sidebar text */
+  --sidebar-primary: #0891b2; /* Cyan sidebar primary */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar primary text */
+  --sidebar-accent: #84cc16; /* Green sidebar accent */
+  --sidebar-accent-foreground: #ffffff; /* White sidebar accent text */
+  --sidebar-border: #d1d5db; /* Gray sidebar borders */
+  --sidebar-ring: rgba(8, 145, 178, 0.3); /* Subtle cyan sidebar focus ring */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.dark {
+  /* Updated dark mode with improved contrast and visibility */
+  --background: #0f172a; /* Slate-900 dark background */
+  --foreground: #f8fafc; /* Slate-50 light text */
+  --card: #1e293b; /* Slate-800 dark card background */
+  --card-foreground: #f8fafc; /* Light text on dark cards */
+  --popover: #1e293b; /* Dark popover background */
+  --popover-foreground: #f8fafc; /* Light popover text */
+  --primary: #0891b2; /* Keep cyan primary in dark mode */
+  --primary-foreground: #ffffff; /* White text on primary */
+  --secondary: #334155; /* Slate-700 secondary background */
+  --secondary-foreground: #f8fafc; /* Light secondary text */
+  --muted: #334155; /* Slate-700 muted background */
+  --muted-foreground: #94a3b8; /* Slate-400 muted text */
+  --accent: #84cc16; /* Keep bright green accent */
+  --accent-foreground: #ffffff; /* White accent text */
+  --destructive: #be123c; /* Keep error red */
+  --destructive-foreground: #ffffff; /* White error text */
+  --border: #334155; /* Slate-700 borders */
+  --input: #1e293b; /* Dark input background */
+  --ring: rgba(8, 145, 178, 0.6); /* Stronger cyan focus ring */
+  --chart-1: #0891b2; /* Cyan charts */
+  --chart-2: #84cc16; /* Green charts */
+  --chart-3: #be123c; /* Red charts */
+  --chart-4: #f59e0b; /* Amber charts */
+  --chart-5: #8b5cf6; /* Purple charts */
+  --sidebar: #1e293b; /* Dark sidebar */
+  --sidebar-foreground: #f8fafc; /* Light sidebar text */
+  --sidebar-primary: #0891b2; /* Cyan sidebar primary */
+  --sidebar-primary-foreground: #ffffff; /* White sidebar primary text */
+  --sidebar-accent: #84cc16; /* Green sidebar accent */
+  --sidebar-accent-foreground: #ffffff; /* White sidebar accent text */
+  --sidebar-border: #334155; /* Dark sidebar borders */
+  --sidebar-ring: rgba(8, 145, 178, 0.4); /* Cyan sidebar focus ring */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  body {
+    @apply bg-background text-foreground;
   }
 }
